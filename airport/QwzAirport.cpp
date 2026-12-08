@@ -338,7 +338,7 @@ QwzAirport::startController(IOService *provider)
 		return false;
 	}
 
-	UInt8 builtIn = 0;
+	UInt8 builtIn = 1;
 	OSData *bi = OSData::withBytes(&builtIn, sizeof(builtIn));
 	setProperty("built-in", bi);
 	OSSafeReleaseNULL(bi);

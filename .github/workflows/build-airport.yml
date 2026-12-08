@@ -1,0 +1,51 @@
+name: Build QwzAirport
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - fix/round170-builtin
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26-intel
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Environment
+        run: |
+          sw_vers
+          uname -a
+          xcodebuild -version
+          xcrun --sdk macosx --show-sdk-path
+          clang --version
+          python3 --version
+
+      - name: Build QwzAirport
+        run: |
+          zsh scripts/build-airport-only.sh
+
+      - name: Package
+        run: |
+          ditto -c -k --keepParent \
+            build/QwzAirport.kext \
+            QwzAirport-Round175-x86_64.zip
+
+          shasum -a 256 \
+            QwzAirport-Round175-x86_64.zip \
+            > SHA256SUMS.txt
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: QwzAirport-Round175
+          path: |
+            QwzAirport-Round175-x86_64.zip
+            SHA256SUMS.txt
+          if-no-files-found: error

@@ -41,6 +41,7 @@ QwzAirportEthernet::initWithSkywalkInterface(IONetworkController *controller,
 	 * reserve the Qualcomm/HeliPort name for the separate fallback endpoint.
 	 */
 	setProperty("Product Name", "Wi-Fi");
+        setProperty("IOBuiltin", kOSBooleanTrue);
 	return true;
 }
 
@@ -75,7 +76,7 @@ QwzAirportEthernet::attachToDataLinkLayer(IOOptionBits options, void *parameter)
 	QwzAirport *ctl = OSDynamicCast(QwzAirport, getController());
 	IOEthernetAddress addr;
 	char name[IFNAMSIZ];
-	UInt8 builtIn = 0;
+	UInt8 builtIn = 1;
 	IOReturn ret;
 
 	ALOG("BSD attach: enter");
